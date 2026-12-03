@@ -64,6 +64,26 @@
       <p class="muted small" style="margin:0">${esc(L.note)}</p>
       <p class="small" style="margin:8px 0 0"><a href="${esc(S.threadsUrl)}" target="_blank" rel="noopener">스레드에서 만나기 ↗</a></p></div>`;
 
+  // 명예의 전당 · 이용 후기
+  const hall = S.hall || [], reviews = S.reviews || [];
+  if (hall.length || reviews.length) {
+    document.getElementById('hall-sec').hidden = false;
+    document.getElementById('hall').innerHTML = hall.map((h) => `
+      <article class="card hall-card">
+        <div class="hall-top"><span class="hall-no">${h.no ? `${esc(String(h.no))}호 졸업생` : '졸업생'}</span><span class="muted small">${esc(h.when || '')}</span></div>
+        <h3>${esc(h.name)}</h3>
+        <ul class="chips">${(h.passed || []).map((b) => `<li class="won">🏅 ${esc(b)} 합격</li>`).join('')}</ul>
+        ${h.had && h.had.length ? `<p class="tiny" style="margin:0 0 8px">스터디 전 보유: ${h.had.map(esc).join(', ')}</p>` : ''}
+        ${h.quote ? `<blockquote class="hall-quote">“${esc(h.quote)}”</blockquote>` : ''}
+      </article>`).join('');
+    if (reviews.length) {
+      document.getElementById('reviews-box').hidden = false;
+      document.getElementById('reviews').innerHTML = reviews.map((r) => `
+        <figure class="card review"><blockquote>“${esc(r.text)}”</blockquote>
+          <figcaption class="muted small">— ${esc(r.name)}${r.role ? ` · ${esc(r.role)}` : ''}${r.when ? ` · ${esc(r.when)}` : ''}</figcaption></figure>`).join('');
+    }
+  }
+
   // 오늘 영역: 기수 시작 전에는 1주차 미리보기, 진행 중에는 오늘 미션
   const sec = document.getElementById('today-sec');
   const box = document.getElementById('today');
