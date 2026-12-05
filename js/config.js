@@ -1,8 +1,8 @@
 // 운영자가 직접 고치는 설정. 기수가 바뀌면 이 파일만 고치면 된다.
 // 날짜는 모두 한국 날짜(YYYY-MM-DD).
 window.SITE = {
-  version: '20261203-1933', // node tools/bump-version.mjs 가 정해요. 손으로 고치지 않아요
-  updateNote: '명예의 전당·이용 후기 칸을 새로 만들고, 6주차 미션 메뉴 이름을 실제 화면에 맞췄습니다.', // 업데이트 안내에 함께 보일 한 줄 (bump-version이 채워요)
+  version: '20261205-2018', // node tools/bump-version.mjs 가 정해요. 손으로 고치지 않아요
+  updateNote: '명예의 전당에 푸른 별빛 선생님의 후기와 Gemini 인증 교수진 취득을 더했습니다.', // 업데이트 안내에 함께 보일 한 줄 (bump-version이 채워요)
   name: 'Google Teacher Lab',
   subtitle: 'Google 인증 준비 교사 스터디',
   cohort: '', // 기수 이름(예: '1기'). 비우면 화면에 기수를 표시하지 않아요
@@ -47,10 +47,10 @@ window.SITE = {
     {
       name: '푸른 별빛 선생님',
       no: 1, // 몇 번째 졸업생인지
-      when: '2026년 11월',
+      when: '2026년 12월',
       had: ['Level 1'], // 스터디 전에 이미 가지고 있던 인증
-      passed: ['Gemini 공인 교육자', 'Google 공인 교육자 Level 2'], // 스터디와 함께 합격한 인증
-      quote: '막막했는데 Google Teacher Lab 사이트와 토요일 스터디로 준비했더니 시험에서 좋은 결과가 있었습니다.',
+      passed: ['Google 공인 교육자 Level 2', 'Gemini 공인 교육자', 'Gemini 인증 교수진'], // 스터디와 함께 합격한 인증
+      quote: 'Google Teacher Lab 커리큘럼 덕분에 짧은 시간 내에 여러 자격을 취득했어요. 톡방에서, 토요일 스터디에서 공유해 주신 내용도 도움이 많이 되었습니다.',
     },
   ],
   // 이용 후기: 본인이 허락한 후기만 넣어요. { name: '별명', role: 'Level 1 준비 중', text: '후기', when: '2026년 12월' }
